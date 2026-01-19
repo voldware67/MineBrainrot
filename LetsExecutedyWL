@@ -1,0 +1,348 @@
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+local Window = WindUI:CreateWindow({
+    Title = "Poly Hub",
+    Icon = "door-open", -- lucide icon
+    Author = "By Cvoda blox",
+    Folder = "mine Sc",
+    
+    -- ↓ This all is Optional. You can remove it.
+    Size = UDim2.fromOffset(580, 460),
+    MinSize = Vector2.new(560, 350),
+    MaxSize = Vector2.new(850, 560),
+    Transparent = true,
+    Theme = "Dark",
+    Resizable = true,
+    SideBarWidth = 200,
+    BackgroundImageTransparency = 0.42,
+    HideSearchBar = true,
+    ScrollBarEnabled = true,
+    
+    -- ↓ Optional. You can remove it.
+    --[[ You can set 'rbxassetid://' or video to Background.
+        'rbxassetid://':
+            Background = "rbxassetid://", -- rbxassetid
+        Video:
+            Background = "video:YOUR-RAW-LINK-TO-VIDEO.webm", -- video 
+    --]]
+    
+})
+
+Window:Tag({
+    Title = "Mine a Brainrot",
+    Icon = "pickaxe",
+    Color = Color3.fromHex("#FF0000"),
+    Radius = 0, -- from 0 to 13
+})
+
+Window:Tag({
+    Title = "Key",
+    Icon = "key-round",
+    Color = Color3.fromHex("#FFA500"),
+    Radius = 0, -- from 0 to 13
+})
+
+Window:EditOpenButton({
+    Title = "Open",
+    Icon = "monitor",
+    CornerRadius = UDim.new(0,10),
+    StrokeThickness = 3,
+    Color = ColorSequence.new( -- gradient
+        Color3.fromHex("FF0F7B"), 
+        Color3.fromHex("F89B29")
+    ),
+    OnlyMobile = false,
+    Enabled = true,
+    Draggable = true,
+})
+
+local Section = Window:Section({
+    Title = "Support",
+    Icon = "chart-no-axes-combined",
+    Opened = true,
+})
+
+local Tab = Window:Tab({
+    Title = "Credits",
+    Icon = "badge-check", -- optional
+    Locked = false,
+})
+
+local Section = Tab:Section({ 
+    Title = "Made by Cvoda_blox",
+})
+
+local Button = Tab:Button({
+    Title = "discord",
+    Color = Color3.fromHex("#0000FF"), -- paint the button
+    Justify = "Center", -- align items in the center (Center or Between or Left or Right)
+    IconAlign = "Left", -- Left or Right of the text
+    Icon = "thumbs-up", -- removing icon
+    Callback = function()
+        -- ...
+        
+        local link = "https://discord.gg/bZyMGmjqUe"
+
+if setclipboard then
+    setclipboard(link)
+end
+
+game.StarterGui:SetCore("SendNotification", {
+    Title = "Clipboard",
+    Text = "Open in browser",
+    Duration = 10
+})
+        
+    end
+})
+
+local Button = Tab:Button({
+    Title = "youtube",
+    Color = Color3.fromHex("#FF0000"), -- paint the button
+    Justify = "Center", -- align items in the center (Center or Between or Left or Right)
+    IconAlign = "Left", -- Left or Right of the text
+    Icon = "youtube", -- removing icon
+    Callback = function()
+        -- ...
+        
+        local link = "https://youtube.com/@cvoda_blox?si=MBC2APdbDhCc9BpJ"
+
+if setclipboard then
+    setclipboard(link)
+end
+
+game.StarterGui:SetCore("SendNotification", {
+    Title = "Clipboard",
+    Text = "Open in Browser ",
+    Duration = 10
+})
+        
+    end
+})
+
+local Section = Window:Section({
+    Title = "start",
+    Icon = "play",
+    Opened = true,
+})
+
+local Tab = Window:Tab({
+    Title = "Main",
+    Icon = "shield-check", -- optional
+    Locked = false,
+})
+
+local Button = Tab:Button({
+    Title = "put box in base",
+    Color = Color3.fromHex("#FFFF00"), -- paint the button
+    Justify = "Center", -- align items in the center (Center or Between or Left or Right)
+    IconAlign = "Left", -- Left or Right of the text
+    Icon = "box", -- removing icon
+    Callback = function()
+        -- ...
+        
+local STOP_TIME = 4
+local TELEPORT_POS = Vector3.new(0, 5, 0) 
+ Vector3.new(-113, 4, -281)
+
+local Players = game:GetService("Players")
+local VirtualUser = game:GetService("VirtualUser")
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local running = true
+
+task.delay(STOP_TIME, function()
+	running = false
+end)
+
+task.spawn(function()
+	while running do
+		local x = math.random(0, workspace.CurrentCamera.ViewportSize.X)
+		local y = math.random(0, workspace.CurrentCamera.ViewportSize.Y)
+
+		VirtualUser:Button1Down(Vector2.new(x, y))
+		task.wait(0.05)
+		VirtualUser:Button1Up(Vector2.new(x, y))
+
+		task.wait(0.1)
+	end
+end)
+
+task.spawn(function()
+	while running do
+		local char = player.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = CFrame.new(TELEPORT_POS)
+		end
+		task.wait(0.1)
+	end
+end)
+        
+    end
+})
+
+local AutoClick = false
+
+local Toggle = Tab:Toggle({
+    Title = "Auto Click",
+    Desc = "Toggle",
+    Icon = "bird",
+    Type = "Checkbox",
+    Value = false,
+    Callback = function(state)
+        AutoClick = state
+        print("Toggle Activated " .. tostring(state))
+
+        if state then
+            task.spawn(function()
+                local Players = game:GetService("Players")
+                local VirtualUser = game:GetService("VirtualUser")
+                local camera = workspace.CurrentCamera
+
+                while AutoClick do
+                    local view = camera.ViewportSize
+
+                    local x = view.X / 2
+                    local y = view.Y - 80
+
+                    VirtualUser:Button1Down(Vector2.new(x, y))
+                    task.wait(0.01)
+                    VirtualUser:Button1Up(Vector2.new(x, y))
+
+                    task.wait(1) 
+                end
+            end)
+        end
+    end
+})
+
+local Button = Tab:Button({
+    Title = "Remove Rebirth Wall",
+    Desc = "Without rebirth",
+    Locked = false,
+    Callback = function()
+        -- ...
+        
+        local model = workspace:FindFirstChild("RebirthWall")
+
+if model then
+    model:Destroy()
+end
+        
+    end
+})
+
+local Tab = Window:Tab({
+    Title = "Get Tool",
+    Icon = "bird", -- optional
+    Locked = false,
+})
+
+local Section = Tab:Section({ 
+    Title = "This is a visual only you can see. ",
+})
+
+local Button = Tab:Button({
+    Title = "mythril pickaxe",
+    Desc = "Test Button",
+    Locked = false,
+    Callback = function()
+        -- ...
+        
+        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+game.ReplicatedStorage.GivePickaxe.OnServerEvent:Connect(function(player)
+    local tool = ReplicatedStorage.Tools.Pickaxes["Mythril Pickaxe"]:Clone()
+    tool.Parent = player.Backpack
+end)
+        
+    end
+})
+
+local Button = Tab:Button({
+    Title = "Button",
+    Desc = "Test Button",
+    Locked = false,
+    Callback = function()
+   
+        local player = game.Players.LocalPlayer
+        if not player then return end
+
+        local backpack = player:WaitForChild("Backpack")
+
+        local frostPickaxe = game:GetService("ReplicatedStorage").Tools.Pickaxes:FindFirstChild("Frost Pickaxe")
+        if frostPickaxe then
+            
+            local itemClone = frostPickaxe:Clone()
+            itemClone.Parent = backpack
+            print("added to inventory")
+        else
+            warn("failed")
+        end
+    end
+})
+
+local Tab = Window:Tab({
+    Title = "Teleport",
+    Icon = "star", -- optional
+    Locked = false,
+})
+
+local Button = Tab:Button({
+    Title = "Teleport Tool",
+    Desc = "Click To Teleport",
+    Locked = false,
+    Callback = function()
+        -- ...
+        
+mouse = game.Players.LocalPlayer:GetMouse()
+tool = Instance.new("Tool")
+tool.RequiresHandle = false
+tool.Name = "Tp Tool"
+tool.Activated:connect(function()
+local pos = mouse.Hit+Vector3.new(0,2.5,0)
+pos = CFrame.new(pos.X,pos.Y,pos.Z)
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+end)
+tool.Parent = game.Players.LocalPlayer.Backpack
+        
+    end
+})
+
+local Button = Tab:Button({
+    Title = "Teleport To Finish",
+    Desc = "Teleport",
+    Locked = false,
+    Callback = function()
+        
+        local player = game.Players.LocalPlayer
+        if not player then return end
+
+        local character = player.Character
+        if not character then return end
+
+        local hrp = character:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            -- Teleport ke posisi yang diinginkan
+            hrp.CFrame = CFrame.new(59, 3, -351)
+            print("Berhasil teleport ke (59, 3, -351)")
+        else
+            warn("not found")
+        end
+    end
+})
+
+local Tab = Window:Tab({
+    Title = "Troll Player",
+    Icon = "skull", -- optional
+    Locked = false,
+})
+
+local Section = Tab:Section({ 
+    Title = "oh no this is still empty",
+})
+
+local Section = Tab:Section({ 
+    Title = "use infinite yield and use the walkfling and invisfling commands ",
+})
